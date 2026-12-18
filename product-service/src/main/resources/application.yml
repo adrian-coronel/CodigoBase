@@ -6,4 +6,4 @@ spring:
     mongodb:
       uri: mongodb://localhost:27017/splitcart
 server:
-  port:
+  port: 8081
