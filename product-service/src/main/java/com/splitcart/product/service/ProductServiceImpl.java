@@ -3,6 +3,7 @@ package com.splitcart.product.service;
 
 import com.splitcart.product.api.model.Availability;
 import com.splitcart.product.api.model.Product;
+import com.splitcart.product.mapper.ProductMapper;
 import com.splitcart.product.repo.ProductRepository;
 import java.math.BigDecimal;
 import java.util.List;
@@ -10,6 +11,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
@@ -25,6 +27,7 @@ public class ProductServiceImpl implements ProductService {
     private static final int NO_STOCK = 0;
 
     private final ProductRepository repository;
+    private final ProductMapper productMapper;
 
     @Override
     public Flux<Product> list(String category, BigDecimal maxPrice, int page, int size) {
@@ -33,7 +36,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public Mono<Product> getById(String id) {
-        return null;
+        return  repository.findById(id).map(productMapper::toApi);
     }
 
     @Override

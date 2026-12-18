@@ -31,7 +31,8 @@ public class ProductsApiDelegateImpl implements ProductsApiDelegate {
 
   @Override
   public Mono<ResponseEntity<Product>> getProductById(String id, ServerWebExchange exchange) {
-    return null;
+    return service.getById(id).map(ResponseEntity::ok)
+            .defaultIfEmpty(ResponseEntity.<com.splitcart.product.api.model.Product>notFound().build());
   }
 
   @Override
