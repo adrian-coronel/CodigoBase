@@ -20,13 +20,19 @@ import reactor.core.publisher.Mono;
 @Component
 @RequiredArgsConstructor
 public class ProductsApiDelegateImpl implements ProductsApiDelegate {
+  private static final int DEFAULT_PAGE = 0;
+  private static final int DEFAULT_SIZE = 10;
 
   private final ProductService service;
 
   @Override
   public Mono<ResponseEntity<Flux<Product>>> listProducts(
-      String category, BigDecimal maxPrice, Integer page, Integer size, ServerWebExchange exchange) {
-    return null;
+          String category, BigDecimal maxPrice, Integer page, Integer size, ServerWebExchange exchange) {
+    int resolvedPage = (page != null && page >= 0) ? page : DEFAULT_PAGE;
+    int resolvedSize = (size != null && size > 0) ? size : DEFAULT_SIZE;
+
+    Flux<Product> products = service.list(category, maxPrice, resolvedPage, resolvedSize);
+    return Mono.just(ResponseEntity.ok(products));
   }
 
   @Override
