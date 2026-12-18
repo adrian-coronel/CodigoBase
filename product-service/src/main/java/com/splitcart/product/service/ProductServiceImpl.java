@@ -6,6 +6,9 @@ import com.splitcart.product.api.model.Product;
 import com.splitcart.product.repo.ProductRepository;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
@@ -18,5 +21,34 @@ import reactor.core.publisher.Mono;
 @RequiredArgsConstructor
 public class ProductServiceImpl implements ProductService {
 
+    private static final int AVAILABLE_STOCK = 10;
+    private static final int NO_STOCK = 0;
 
+    private final ProductRepository repository;
+
+    @Override
+    public Flux<Product> list(String category, BigDecimal maxPrice, int page, int size) {
+        return null;
+    }
+
+    @Override
+    public Mono<Product> getById(String id) {
+        return null;
+    }
+
+    @Override
+    public Flux<Availability> availability(List<String> skus) {
+        return repository.findAllById(skus)
+                .map(com.splitcart.product.model.Product::getId)
+                .collect(Collectors.toSet())
+                .flatMapMany(
+                        existing ->
+                            Flux.fromIterable(skus)
+                                    .distinct()
+                                    .map(sku -> toAvailability(sku, existing)));
+    }
+
+    private Availability toAvailability(String sku, Set<String> existing) {
+        return new Availability().sku(sku).available(existing.contains(sku) ? AVAILABLE_STOCK : NO_STOCK);
+    }
 }

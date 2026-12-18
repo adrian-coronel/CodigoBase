@@ -19,7 +19,7 @@ import reactor.core.publisher.Mono;
  */
 @Component
 @RequiredArgsConstructor
-public class ProductsApiDelegateImpl  {
+public class ProductsApiDelegateImpl implements ProductsApiDelegate {
 
   private final ProductService service;
 
@@ -37,6 +37,11 @@ public class ProductsApiDelegateImpl  {
   @Override
   public Mono<ResponseEntity<Flux<Availability>>> getAvailability(
       String ids, ServerWebExchange exchange) {
-    return null;
+      List<String> skus =
+            Arrays.stream(ids.split(","))
+                    .map(String::trim)
+                    .filter(sku -> !sku.isEmpty())
+                    .toList();
+      return Mono.just(ResponseEntity.ok(service.availability(skus)));
   }
 }

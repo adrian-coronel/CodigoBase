@@ -2,9 +2,18 @@
 package com.splitcart.product.model;
 
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 /*
 Agregar las anotaciones de lombok para getters, setters y constructores
  */
+@Setter
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
 public class Availability {
 
   private String sku;
