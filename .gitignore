@@ -1,0 +1,29 @@
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+dependency-reduced-pom.xml
+
+# IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+
+# Claude Code
+.claude/
+
+# SO
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Variables de entorno / secretos
+.env
+*.env
