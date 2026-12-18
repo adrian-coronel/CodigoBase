@@ -30,7 +30,25 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public Flux<Product> list(String category, BigDecimal maxPrice, int page, int size) {
-        return null;
+        int safePage = Math.max(page, 0);
+        int safeSize = Math.max(size, 1);
+
+        Flux<com.splitcart.product.model.Product> source = repository.findAll();
+
+        if (category != null && !category.isBlank()) {
+            String normalizedCategory = category.trim();
+            source = source.filter(p -> normalizedCategory.equalsIgnoreCase(p.getCategory()));
+        }
+
+        if (maxPrice != null) {
+            double max = maxPrice.doubleValue();
+            source = source.filter(p -> p.getPrice() != null && p.getPrice() <= max);
+        }
+
+        return source
+                .skip((long) safePage * safeSize)
+                .take(safeSize)
+                .map(this::toApiProduct);
     }
 
     @Override
@@ -52,5 +70,14 @@ public class ProductServiceImpl implements ProductService {
 
     private Availability toAvailability(String sku, Set<String> existing) {
         return new Availability().sku(sku).available(existing.contains(sku) ? AVAILABLE_STOCK : NO_STOCK);
+    }
+
+    private Product toApiProduct(com.splitcart.product.model.Product doc) {
+        Product dto = new Product();
+        dto.setId(doc.getId());
+        dto.setName(doc.getName());
+        dto.setCategory(doc.getCategory());
+        dto.setPrice(BigDecimal.valueOf(doc.getPrice()));
+        return dto;
     }
 }
